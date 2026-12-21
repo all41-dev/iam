@@ -80,9 +80,8 @@ ALTER TABLE `iam_refresh_token`
 -- TRIGGERS: auto-set updatedBy on UPDATE
 -- ============================================================
 
-DELIMITER //
-
-DROP TRIGGER IF EXISTS `trg_iam_user_before_update`//
+-- No DELIMITER: a runner sends the file to the server as one multi-statement query, and DELIMITER is a mysql-client command.
+DROP TRIGGER IF EXISTS `trg_iam_user_before_update`;
 CREATE TRIGGER `trg_iam_user_before_update`
 BEFORE UPDATE ON `iam_user`
 FOR EACH ROW
@@ -93,9 +92,9 @@ BEGIN
   IF NEW.`updatedAt` IS NULL THEN
     SET NEW.`updatedAt` = CURRENT_TIMESTAMP(3);
   END IF;
-END//
+END;
 
-DROP TRIGGER IF EXISTS `trg_iam_scope_before_update`//
+DROP TRIGGER IF EXISTS `trg_iam_scope_before_update`;
 CREATE TRIGGER `trg_iam_scope_before_update`
 BEFORE UPDATE ON `iam_scope`
 FOR EACH ROW
@@ -106,9 +105,9 @@ BEGIN
   IF NEW.`updatedAt` IS NULL THEN
     SET NEW.`updatedAt` = CURRENT_TIMESTAMP(3);
   END IF;
-END//
+END;
 
-DROP TRIGGER IF EXISTS `trg_iam_user_group_before_update`//
+DROP TRIGGER IF EXISTS `trg_iam_user_group_before_update`;
 CREATE TRIGGER `trg_iam_user_group_before_update`
 BEFORE UPDATE ON `iam_user_group`
 FOR EACH ROW
@@ -119,9 +118,9 @@ BEGIN
   IF NEW.`updatedAt` IS NULL THEN
     SET NEW.`updatedAt` = CURRENT_TIMESTAMP(3);
   END IF;
-END//
+END;
 
-DROP TRIGGER IF EXISTS `trg_iam_user_group_member_before_update`//
+DROP TRIGGER IF EXISTS `trg_iam_user_group_member_before_update`;
 CREATE TRIGGER `trg_iam_user_group_member_before_update`
 BEFORE UPDATE ON `iam_user_group_member`
 FOR EACH ROW
@@ -132,9 +131,9 @@ BEGIN
   IF NEW.`updatedAt` IS NULL THEN
     SET NEW.`updatedAt` = CURRENT_TIMESTAMP(3);
   END IF;
-END//
+END;
 
-DROP TRIGGER IF EXISTS `trg_iam_feature_before_update`//
+DROP TRIGGER IF EXISTS `trg_iam_feature_before_update`;
 CREATE TRIGGER `trg_iam_feature_before_update`
 BEFORE UPDATE ON `iam_feature`
 FOR EACH ROW
@@ -145,9 +144,9 @@ BEGIN
   IF NEW.`updatedAt` IS NULL THEN
     SET NEW.`updatedAt` = CURRENT_TIMESTAMP(3);
   END IF;
-END//
+END;
 
-DROP TRIGGER IF EXISTS `trg_iam_feature_composition_before_update`//
+DROP TRIGGER IF EXISTS `trg_iam_feature_composition_before_update`;
 CREATE TRIGGER `trg_iam_feature_composition_before_update`
 BEFORE UPDATE ON `iam_feature_composition`
 FOR EACH ROW
@@ -158,9 +157,9 @@ BEGIN
   IF NEW.`updatedAt` IS NULL THEN
     SET NEW.`updatedAt` = CURRENT_TIMESTAMP(3);
   END IF;
-END//
+END;
 
-DROP TRIGGER IF EXISTS `trg_iam_permission_before_update`//
+DROP TRIGGER IF EXISTS `trg_iam_permission_before_update`;
 CREATE TRIGGER `trg_iam_permission_before_update`
 BEFORE UPDATE ON `iam_permission`
 FOR EACH ROW
@@ -171,9 +170,9 @@ BEGIN
   IF NEW.`updatedAt` IS NULL THEN
     SET NEW.`updatedAt` = CURRENT_TIMESTAMP(3);
   END IF;
-END//
+END;
 
-DROP TRIGGER IF EXISTS `trg_iam_refresh_token_before_update`//
+DROP TRIGGER IF EXISTS `trg_iam_refresh_token_before_update`;
 CREATE TRIGGER `trg_iam_refresh_token_before_update`
 BEFORE UPDATE ON `iam_refresh_token`
 FOR EACH ROW
@@ -184,6 +183,4 @@ BEGIN
   IF NEW.`updatedAt` IS NULL THEN
     SET NEW.`updatedAt` = CURRENT_TIMESTAMP(3);
   END IF;
-END//
-
-DELIMITER ;
+END;
